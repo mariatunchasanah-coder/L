@@ -10,7 +10,7 @@
             data_preparer="PSn00bSDK"
         />
         <directory_tree>
-            <file name="SYSTEM.CNF" type="data" source="system.cnf"/>
+            <file name="SYSTEM.CNF" type="data" source="../system.cnf"/>
             <file name="BATTLEWEAPON.EXE" type="data" source="battleweapon.exe"/>
         </directory_tree>
     </track>
