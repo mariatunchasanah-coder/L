@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iso_project image_name="battleweapon.bin" cue_sheet="battleweapon.cue">
+    <track type="data">
+        <identifiers
+            system="PLAYSTATION"
+            application="BATTLE WEAPON PS1"
+            volume="BATTLEWEAPONPS1"
+            volume_set="BATTLEWEAPONPS1"
+            publisher="HIDRANESEIEI21"
+            data_preparer="PSn00bSDK"
+        />
+        <directory_tree>
+            <file name="SYSTEM.CNF" type="data" source="system.cnf"/>
+            <file name="BATTLEWEAPON.EXE" type="data" source="battleweapon.exe"/>
+        </directory_tree>
+    </track>
+</iso_project>

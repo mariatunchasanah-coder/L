@@ -1,0 +1,39 @@
+name: Build PS1 ISO
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download PSn00bSDK
+        run: |
+          mkdir -p $HOME/psn00bsdk
+          curl -sL -o psn00bsdk.zip https://github.com/Lameguy64/PSn00bSDK/releases/download/v0.24/PSn00bSDK-0.24-Linux.zip
+          unzip -q psn00bsdk.zip -d $HOME/psn00bsdk
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
+
+      - name: Configure
+        run: |
+          SDK_CMAKE=$(find $HOME/psn00bsdk -name "sdk.cmake" | head -1)
+          echo "Pakai toolchain: $SDK_CMAKE"
+          cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$SDK_CMAKE" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: battleweapon-ps1-build
+          path: |
+            build/battleweapon.exe
+            build/iso.bin
+            build/iso.cue
