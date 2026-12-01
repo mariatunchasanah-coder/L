@@ -35,5 +35,5 @@ jobs:
           name: battleweapon-ps1-build
           path: |
             build/battleweapon.exe
-            build/iso.bin
-            build/iso.cue
+            build/battleweapon.bin
+            build/battleweapon.cue
