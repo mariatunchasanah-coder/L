@@ -1,0 +1,35 @@
+Cetak("=== Tes nama pendek v26.7 ===");
+
+BukaLayar(320, 200, "Nama pendek");
+Cetak("Layar: {LebarLayar()}x{TinggiLayar()}");
+
+Var frame = 0;
+Selama (LayarJalan() Dan frame < 2) {
+    Latar(20, 24, 40);
+    Kotak(10, 10, 80, 50, 255, 0, 0);
+    KotakBulat(100, 10, 80, 50, 12, 255, 140, 0);
+    Lingkaran(230, 35, 25, 0, 200, 255);
+    Elips(50, 120, 40, 20, 120, 255, 120);
+    Segitiga(120, 150, 160, 90, 200, 150, 255, 255, 0);
+    Garis(220, 90, 300, 170, 255, 255, 255);
+    GarisTebal(220, 170, 300, 90, 6, 255, 120, 255);
+    Titik(5, 5, 255, 255, 255);
+    Alpha(120);
+    Kotak(30, 100, 60, 60, 0, 120, 255);
+    Alpha(255);
+    Var lt = LebarTeks("Halo");
+    Teks(10, 180, "Halo {lt}", 255, 255, 255, 1);
+
+    Jika (Tekan("SPASI")) { Cetak("spasi"); }
+    Jika (Tahan("KIRI")) { Cetak("kiri"); }
+    Jika (MouseKlik("KIRI")) { Cetak("klik di {MouseX()},{MouseY()}"); }
+    Var r = MouseRoda();
+    Var t = Milidetik();
+    JudulLayar("Frame {frame}");
+    Jika (frame == 1) { Var ok = SimpanLayar("/tmp/v4.bmp"); Cetak("Simpan: {ok}"); }
+    Tampil();
+    Jeda(5);
+    frame = frame + 1;
+}
+TutupLayar();
+Cetak("=== Selesai ===");

@@ -1,0 +1,25 @@
+Cetak("=== Pastikan() -- assert dasar ===");
+
+Fungsi Tambah(a, b) { Kembali a + b; }
+
+Pastikan(Tambah(2,3) == 5, "Tambah(2,3) harus 5");
+Cetak("Test 1 lolos");
+
+Pastikan(Panjang([1,2,3]) == 3, "Panjang array salah");
+Cetak("Test 2 lolos");
+
+Cetak("");
+Cetak("=== Pastikan() gagal, ditangkap Coba/Tangkap ===");
+Coba {
+    Pastikan(1 == 2, "satu tidak sama dengan dua, seperti seharusnya");
+} Tangkap (e) {
+    Cetak("Tertangkap:", e);
+}
+
+Cetak("");
+Cetak("=== Pastikan() tanpa pesan custom ===");
+Coba {
+    Pastikan(Salah);
+} Tangkap (e) {
+    Cetak("Tertangkap:", e);
+}

@@ -1,0 +1,19 @@
+Cetak("=== Edge case perbandingan lintas tipe ===");
+Cetak("5 == Benar:", 5 == Benar);
+Cetak("1 == Benar:", 1 == Benar);
+Cetak("0 == Salah:", 0 == Salah);
+Cetak("teks_kosong == Salah:", "" == Salah);
+Cetak("larik == 0:", [1,2] == 0);
+
+Cetak("");
+Cetak("=== Perbandingan angka tetap benar ===");
+Cetak("5 > 3:", 5 > 3);
+Cetak("5 < 3:", 5 < 3);
+Cetak("5 == 5:", 5 == 5);
+Cetak("5 != 3:", 5 != 3);
+
+Cetak("");
+Cetak("=== Perbandingan string tetap benar ===");
+Cetak("abc == abc:", "abc" == "abc");
+Cetak("abc < abd:", "abc" < "abd");
+Cetak("abc != xyz:", "abc" != "xyz");

@@ -1,0 +1,26 @@
+Cetak("=== Tes 3D dengan layar + OBJ + animasi ===");
+BukaLayar(400, 300, "Tes 3D");
+Var piramida = MuatOBJ("contoh_piramida.obj");
+Cetak("piramida id={piramida} info={InfoMesh3D(piramida)}");
+Var kubus = Kubus3D(1.5);
+Var lantai = Bidang3D(10, 10, 10);
+Kamera3D(0, 3, 7, 0, 0.5, 0);
+Var t0 = Milidetik();
+Untuk (Var f = 0; f < 30; f = f + 1) {
+    LayarJalan();
+    Latar(20, 20, 30);
+    Teks(8, 8, "HUD 2D di bawah 3D", 255, 255, 255);
+    Mulai3D();
+    Mode3D("KAWAT");
+    Objek3D(lantai, 0, -0.75, 0, 80, 120, 80);
+    Mode3D("PADAT");
+    Culling3D(Benar);
+    Objek3D(piramida, -2, -0.75, 0, 230, 150, 50, 0, f * 12, 0, 1.2);
+    Objek3D(kubus, 2, 0, 0, 90, 200, 120, f * 5, f * 9, 0);
+    Selesai3D();
+    Teks(8, 280, "HUD 2D di atas 3D", 255, 255, 0);
+    Tampil();
+}
+Cetak("30 frame: {Milidetik() - t0} ms");
+SimpanLayar("/tmp/tes3d_layar.bmp");
+TutupLayar();

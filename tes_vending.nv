@@ -1,0 +1,41 @@
+Cetak("=== Simulasi Mesin Jual Otomatis (Vending Machine FSM) ===");
+Cetak("");
+
+Var transisi = {
+    menunggu: {masukkan_uang: "ada_uang"},
+    ada_uang: {pilih_barang: "proses", batal: "menunggu"},
+    proses: {barang_keluar: "menunggu"}
+};
+
+Fungsi LogTransisi(dariState, kejadian, keState) {
+    Cetak("[" + Sekarang() + "]", dariState, "--", kejadian, "-->", keState);
+}
+
+Fungsi JalankanMesin(stateAwal, daftarKejadian) {
+    Var state = stateAwal;
+    UntukSetiap (kejadian Dalam daftarKejadian) {
+        Var transisiState = transisi[state];
+        Jika (AdaKunci(transisiState, kejadian)) {
+            Var tujuan = transisiState[kejadian];
+            LogTransisi(state, kejadian, tujuan);
+            state = tujuan;
+        } Lainnya {
+            Cetak("[" + Sekarang() + "]", "DITOLAK:", kejadian, "tidak valid dari state", state);
+        }
+    }
+    Kembali state;
+}
+
+Cetak("--- Skenario 1: Pembelian normal ---");
+Var stateAkhir1 = JalankanMesin("menunggu", ["masukkan_uang", "pilih_barang", "barang_keluar"]);
+Cetak("State akhir:", stateAkhir1);
+
+Cetak("");
+Cetak("--- Skenario 2: Batal di tengah ---");
+Var stateAkhir2 = JalankanMesin("menunggu", ["masukkan_uang", "batal"]);
+Cetak("State akhir:", stateAkhir2);
+
+Cetak("");
+Cetak("--- Skenario 3: Kejadian tidak valid ---");
+Var stateAkhir3 = JalankanMesin("menunggu", ["pilih_barang"]);
+Cetak("State akhir:", stateAkhir3);

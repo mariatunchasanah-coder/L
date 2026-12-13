@@ -1,0 +1,38 @@
+Cetak("=== Tes 3D v27 (offscreen) ===");
+Ukuran3D(480, 360);
+Var kubus = Kubus3D(2);
+Var bola = Bola3D(1.2, 24);
+Var sil = Silinder3D(0.7, 2, 20);
+Var lantai = Bidang3D(14, 14, 14);
+Cetak("mesh: kubus={kubus} bola={bola} silinder={sil} lantai={lantai}");
+Cetak("info kubus={InfoMesh3D(kubus)} batas={Batas3D(kubus)}");
+
+Kamera3D(5, 4, 8, 0, 0.5, 0, 60);
+Cahaya3D(0.5, 1, 0.8, 0.25);
+
+Mulai3D(30, 40, 70);
+Mode3D("KAWAT");
+Objek3D(lantai, 0, -1, 0, 90, 140, 90);
+Mode3D("PADAT");
+Objek3D(kubus, -2.5, 0, 0, 220, 80, 60, 0, 35, 0);
+Objek3D(bola, 0.5, 0.2, 0, 70, 160, 230);
+Objek3D(sil, 3.2, 0, 0, 240, 200, 60, 0, 0, 20);
+Mode3D("KEDUANYA");
+Objek3D(kubus, 0, 2.2, -2, 200, 200, 200, 20, 45, 0, 0.6);
+Garis3D(0,0,0, 4,0,0, 255,0,0);
+Garis3D(0,0,0, 0,4,0, 0,255,0);
+Garis3D(0,0,0, 0,0,4, 0,128,255);
+Titik3D(0, 4, 0, 255, 255, 255, 5);
+Cetak("proyeksi (0,0,0) = {Proyeksi3D(0,0,0)}");
+Cetak("proyeksi di belakang kamera = {Proyeksi3D(50, 40, 80)}");
+Cetak("simpan = {Simpan3D("/tmp/tes3d.bmp")}");
+Selesai3D();
+
+Cetak("-- uji error --");
+Cetak(Kubus3D(-1));
+Cetak(Objek3D(99, 0,0,0, 1,2,3));
+Cetak(Mode3D("ANEH"));
+Cetak(Kamera3D(1,1,1, 1,1,1));
+Cetak(MuatOBJ("/tmp/tidak_ada.obj"));
+Hapus3D(kubus);
+Cetak("setelah hapus: {InfoMesh3D(kubus)}");

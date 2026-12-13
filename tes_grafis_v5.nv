@@ -1,0 +1,38 @@
+Cetak("=== Tes v26.7: gambar, poligon, gradien, suara ===");
+BukaLayar(320, 240, "Tes v5");
+
+Var spr = MuatGambar("/tmp/spr.bmp", 255, 0, 255);
+Cetak("sprite id={spr} lebar={LebarGambar(spr)} tinggi={TinggiGambar(spr)}");
+Var buruk = MuatGambar("/tmp/tidak_ada.bmp");
+Cetak("gagal -> {buruk}");
+
+Var snd = MuatSuara("/tmp/ding.wav");
+Cetak("suara id={snd}");
+
+Var frame = 0;
+Selama (LayarJalan() Dan frame < 3) {
+    GradienV(0, 0, 320, 120, 10, 10, 60, 120, 60, 200);
+    GradienH(0, 120, 320, 40, 255, 0, 0, 0, 0, 255);
+    GradienBulat(250, 190, 40, 255, 255, 0, 0, 0, 80);
+    Poligon([20, 170, 60, 130, 100, 170, 60, 150], 0, 255, 120);
+    Poligon([[120,130],[160,130],[160,170],[120,170]], 255, 255, 255, Salah);
+    Gambar(spr, 10, 10);
+    GambarBagian(spr, 8, 0, 8, 8, 40, 10, 32, 32);
+    GambarFrame(spr, 1, 8, 8, 80, 10, 3);
+    GambarPutar(spr, 150, 10, 45, 2);
+    Gambar(spr, 200, 10, -16, 8);
+    Alpha(100); Gambar(spr, 230, 10, 32, 32); Alpha(255);
+    Jika (frame == 0) {
+        Var n = Nada(440, 100, 60, "KOTAK");
+        Var m = Mainkan(snd, 80);
+        Cetak("nada={n} mainkan={m} bunyi={SuaraMain()}");
+    }
+    Jika (frame == 2) { SimpanLayar("/tmp/v5.bmp"); }
+    Tampil();
+    Jeda(16);
+    frame = frame + 1;
+}
+Cetak("setelah loop, suara main = {SuaraMain()}");
+BuangGambar(spr);
+BuangSuara(snd);
+Cetak("selesai");

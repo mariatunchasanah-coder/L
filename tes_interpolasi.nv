@@ -1,0 +1,57 @@
+Cetak("=== Tes interpolasi string ===");
+
+Var nama = "Budi";
+Var umur = 25;
+
+// 1. interpolasi dasar
+Cetak("Halo, {nama}! Umur kamu {umur} tahun.");
+
+// 2. ekspresi di dalam {}, bukan cuma variabel polos
+Cetak("Tahun depan umurmu {umur + 1}.");
+
+// 3. lebih dari satu interpolasi dalam satu string
+Var a = 3;
+Var b = 4;
+Cetak("{a} + {b} = {a + b}");
+
+// 4. interpolasi array dan objek
+Var daftar = [1, 2, 3];
+Cetak("Daftar: {daftar}");
+
+Objek Titik {
+    x
+    y
+}
+Var p = Buat(Titik);
+p.x = 10;
+p.y = 20;
+Cetak("Titik: {p}");
+
+// 5. tanpa interpolasi sama sekali (harus tetap jalan seperti biasa)
+Cetak("String biasa tanpa kurung kurawal.");
+
+// 6. escape kurung kurawal literal
+Cetak("Ini bukan interpolasi: \{bukan_var\}");
+
+// 7. interpolasi dengan pemanggilan fungsi
+Fungsi Kuadrat(n) {
+    Kembali n * n;
+}
+Cetak("Kuadrat dari 5 adalah {Kuadrat(5)}");
+
+// 8. interpolasi string kosong di kiri/kanan
+Cetak("{nama}");
+
+// 9. nested: pemanggilan metode objek di dalam interpolasi
+Objek Kalk {
+    Metode Tambah2(n) {
+        Kembali n + 2;
+    }
+}
+Var k = Buat(Kalk);
+Cetak("Hasil: {k.Tambah2(10)}");
+
+// 10. kombinasi dengan concatenation biasa (operator + di luar string)
+Cetak("A" + "{nama}" + "B");
+
+Cetak("=== Selesai ===");

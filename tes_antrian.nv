@@ -1,0 +1,53 @@
+Cetak("=== Simulasi mesin dengan antrian/buffer (producer-consumer) ===");
+
+Objek MesinAntrian {
+    buffer
+    kapasitas
+    diproses
+    ditolak
+
+    Metode Masuk(item) {
+        Jika (Panjang(Ini.buffer) >= Ini.kapasitas) {
+            Ini.ditolak = Ini.ditolak + 1;
+            Kembali Salah;
+        }
+        Tambah(Ini.buffer, item);
+        Kembali Benar;
+    }
+
+    Metode Proses() {
+        Jika (Panjang(Ini.buffer) == 0) {
+            Kembali Salah;
+        }
+        Var item = HapusAwal(Ini.buffer);
+        Ini.diproses = Ini.diproses + 1;
+        Kembali item;
+    }
+}
+
+Var mesin = Buat(MesinAntrian);
+mesin.buffer = [];
+mesin.kapasitas = 3;
+mesin.diproses = 0;
+mesin.ditolak = 0;
+
+Cetak("--- Masukkan 5 item ke buffer kapasitas 3 ---");
+Var i = 0;
+Selama (i < 5) {
+    Var berhasil = mesin.Masuk("item-" + KeTeks(i));
+    Cetak("Masukkan item-" + KeTeks(i) + ":", berhasil);
+    i = i + 1;
+}
+
+Cetak("");
+Cetak("Buffer saat ini:", mesin.buffer);
+Cetak("Ditolak:", mesin.ditolak);
+
+Cetak("");
+Cetak("--- Proses semua item di buffer ---");
+Var hasil = mesin.Proses();
+Selama (hasil != Salah) {
+    Cetak("Diproses:", hasil);
+    hasil = mesin.Proses();
+}
+Cetak("Total diproses:", mesin.diproses);

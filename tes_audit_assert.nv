@@ -1,0 +1,7 @@
+Cetak("=== Cara sekarang verifikasi test manual ===");
+Fungsi Tambah(a, b) { Kembali a + b; }
+Jika (Tambah(2,3) == 5) {
+    Cetak("PASS: Tambah(2,3) == 5");
+} Lainnya {
+    Cetak("FAIL: Tambah(2,3) seharusnya 5");
+}

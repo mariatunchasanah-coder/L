@@ -1,0 +1,49 @@
+// Demo 3D interaktif: panah = putar kamera, W/S = zoom, SPASI = ganti mode, ESC = keluar
+BukaLayar(640, 480, "bahasaku 3D");
+Var kubus = Kubus3D(1.6);
+Var bola = Bola3D(1, 20);
+Var sil = Silinder3D(0.6, 1.8, 18);
+Var lantai = Bidang3D(16, 16, 16);
+Var yaw = 0.6;
+Var naik = 0.5;
+Var jarak = 9;
+Var mode = 0;
+Var nama = ["PADAT", "KAWAT", "KEDUANYA"];
+Var t = 0;
+Selama (LayarJalan()) {
+    Jika (Tahan("KIRI")) { yaw = yaw - 0.04; }
+    Jika (Tahan("KANAN")) { yaw = yaw + 0.04; }
+    Jika (Tahan("ATAS")) { naik = naik + 0.02; }
+    Jika (Tahan("BAWAH")) { naik = naik - 0.02; }
+    Jika (Tahan("W")) { jarak = jarak - 0.1; }
+    Jika (Tahan("S")) { jarak = jarak + 0.1; }
+    Jika (Tekan("SPASI")) { mode = (mode + 1) % 3; }
+    Jika (naik > 1.4) { naik = 1.4; }
+    Jika (naik < 0.05) { naik = 0.05; }
+    Jika (jarak < 3) { jarak = 3; }
+    t = t + 1;
+
+    Latar(24, 28, 44);
+    Var cx = jarak * Kosinus(naik) * Sinus(yaw);
+    Var cy = jarak * Sinus(naik);
+    Var cz = jarak * Kosinus(naik) * Kosinus(yaw);
+    Kamera3D(cx, cy, cz, 0, 0.5, 0, 60);
+    Cahaya3D(0.6, 1, 0.5, 0.3);
+
+    Mulai3D();
+    Mode3D("KAWAT");
+    Objek3D(lantai, 0, -1, 0, 70, 110, 90);
+    Mode3D(nama[mode]);
+    Objek3D(kubus, -3, -0.2, 0, 230, 90, 60, t * 0.7, t * 1.1, 0);
+    Objek3D(bola, 0, 0.3 + 0.4 * Sinus(t * 0.05), 0, 70, 160, 235);
+    Objek3D(sil, 3, -0.1, 0, 240, 200, 60, 0, 0, 15 * Sinus(t * 0.04));
+    Garis3D(0, -1, 0, 0, 3, 0, 255, 255, 255);
+    Selesai3D();
+
+    Var p = Proyeksi3D(0, 3, 0);
+    Jika (JenisNilai(p) == "larik") { Teks(p[0] - 20, p[1] - 14, "atas", 255, 255, 255); }
+    Teks(8, 8, "Mode: {nama[mode]}   (SPASI ganti, panah putar, W/S zoom)", 255, 255, 255);
+    Tampil();
+    Jeda(16);
+}
+TutupLayar();

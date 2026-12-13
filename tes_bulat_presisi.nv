@@ -1,0 +1,19 @@
+Cetak("=== Bulat tanpa presisi (perilaku lama, harus sama) ===");
+Cetak(Bulat(3.14159));
+Cetak(Bulat(2.5));
+Cetak(Bulat(-2.5));
+
+Cetak("");
+Cetak("=== Bulat dengan presisi desimal (baru) ===");
+Cetak(Bulat(3.14159, 2));
+Cetak(Bulat(3.14159, 0));
+Cetak(Bulat(3.14159, 4));
+Cetak(Bulat(123.456, 1));
+Cetak(Bulat(-3.14159, 2));
+
+Cetak("");
+Cetak("=== Kasus nyata: rata-rata dengan presisi ===");
+Var nilai = [85, 90, 78, 92, 88];
+Var rata = Jumlah(nilai) / Panjang(nilai);
+Cetak("Rata-rata mentah:", rata);
+Cetak("Rata-rata dibulatkan 2 desimal:", Bulat(rata, 2));

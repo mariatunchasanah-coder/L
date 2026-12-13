@@ -1,0 +1,47 @@
+Objek VM {
+    stack
+    output
+
+    Metode Dorong(nilai) {
+        Tambah(Ini.stack, nilai);
+    }
+
+    Metode Jalankan(program) {
+        Var i = 0;
+        Selama (i < Panjang(program)) {
+            Var instr = program[i];
+            Var op = instr["op"];
+
+            Jika (op == "PUSH") {
+                Tambah(Ini.stack, instr["nilai"]);
+            } Lainnya Jika (op == "ADD") {
+                Var b = HapusAkhir(Ini.stack);
+                Var a = HapusAkhir(Ini.stack);
+                Tambah(Ini.stack, a + b);
+            } Lainnya Jika (op == "MUL") {
+                Var b = HapusAkhir(Ini.stack);
+                Var a = HapusAkhir(Ini.stack);
+                Tambah(Ini.stack, a * b);
+            } Lainnya Jika (op == "PRINT") {
+                Cetak(Ini.stack[Panjang(Ini.stack) - 1]);
+            }
+
+            i = i + 1;
+        }
+    }
+}
+
+Var mesin = Buat(VM);
+mesin.stack = [];
+
+Var program = [
+    {"op": "PUSH", "nilai": 10},
+    {"op": "PUSH", "nilai": 5},
+    {"op": "ADD"},
+    {"op": "PRINT"},
+    {"op": "PUSH", "nilai": 3},
+    {"op": "MUL"},
+    {"op": "PRINT"}
+];
+
+mesin.Jalankan(program);

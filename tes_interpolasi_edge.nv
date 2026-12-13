@@ -1,0 +1,26 @@
+Cetak("=== Tes edge case interpolasi ===");
+
+// interpolasi di dalam loop berkali-kali (cek tidak ada leak/crash)
+Var i = 0;
+Selama (i < 5) {
+    Cetak("Iterasi ke-{i}");
+    i = i + 1;
+}
+
+// ekspresi di dalam {} yang berisi string literal lagi (nested quotes)
+Fungsi LabelStatus(status) {
+    Jika (status) { Kembali "AKTIF"; }
+    Kembali "NONAKTIF";
+}
+Var status = Benar;
+Cetak("Status: {LabelStatus(status)}");
+
+// pemanggilan builtin di dalam interpolasi
+Var teks = "halo dunia";
+Cetak("Panjang teks: {Panjang(teks)}");
+
+// interpolasi dengan tanda kurung bertingkat di dalam ekspresi
+Var hasil = (2 + 3) * 4;
+Cetak("Hasil hitung: {(2 + 3) * 4}, variabel: {hasil}");
+
+Cetak("=== Selesai edge case ===");

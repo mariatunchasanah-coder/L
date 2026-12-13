@@ -1,0 +1,35 @@
+Cetak("=== Mesin dengan penjadwalan berbasis prioritas ===");
+
+Objek Scheduler {
+    antrian
+
+    Metode Tambahkan(tugas, prioritas) {
+        Tambah(Ini.antrian, {tugas: tugas, prioritas: prioritas});
+    }
+
+    Metode AmbilBerikutnya() {
+        Jika (Panjang(Ini.antrian) == 0) {
+            Kembali Null_Kosong;
+        }
+        Var urutkan = Urutkan(Ini.antrian, Fungsi(a, b) {
+            Kembali b.prioritas - a.prioritas;
+        });
+        Ini.antrian = urutkan;
+        Kembali HapusAwal(Ini.antrian);
+    }
+}
+
+Var sched = Buat(Scheduler);
+sched.antrian = [];
+sched.Tambahkan("cetak_laporan", 1);
+sched.Tambahkan("alarm_darurat", 10);
+sched.Tambahkan("update_cache", 3);
+sched.Tambahkan("kirim_email", 2);
+
+Cetak("Urutan eksekusi (prioritas tinggi dulu):");
+Var i = 0;
+Selama (i < 4) {
+    Var t = sched.AmbilBerikutnya();
+    Cetak(t.tugas, "(prioritas", t.prioritas, ")");
+    i = i + 1;
+}

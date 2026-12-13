@@ -1,0 +1,33 @@
+Cetak("=== Tes upgrade grafis v26.5 ===");
+
+Var ok = GrafisBuka(320, 240, "Tes v26.5");
+Cetak("GrafisBuka: {ok}");
+Cetak("Lebar: {GrafisLebar()}, Tinggi: {GrafisTinggi()}");
+
+Var frame = 0;
+Selama (GrafisJalan() Dan frame < 3) {
+    GrafisBersihkan(10, 10, 20);
+
+    // segitiga terisi dan outline
+    GrafisSegitiga(50, 20, 10, 100, 90, 100, 255, 100, 0, Benar);
+    GrafisSegitiga(150, 20, 110, 100, 190, 100, 0, 255, 100, Salah);
+
+    // kotak dengan w/h negatif (dulu hilang diam-diam, sekarang tetap tergambar)
+    GrafisKotak(250, 150, -40, -30, 200, 0, 200, Benar);
+
+    // cek klik mouse dengan nama string
+    Jika (GrafisMouseKlik("KIRI")) {
+        Cetak("Klik kiri terdeteksi di ({GrafisMouseX()}, {GrafisMouseY()})");
+    }
+    Jika (GrafisMouseTahan("KANAN")) {
+        Cetak("Tombol kanan sedang ditahan");
+    }
+
+    GrafisTampilkan();
+    GrafisTunda(10);
+    frame = frame + 1;
+}
+
+GrafisTutup();
+Cetak("Lebar setelah tutup: {GrafisLebar()}");
+Cetak("=== Selesai tes v26.5 ===");

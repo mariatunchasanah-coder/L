@@ -1,0 +1,39 @@
+Cetak("=== Multi-statement per Kasus ===");
+Var x = 2;
+Var hasil = "";
+Pilih (x) {
+    Kasus 1:
+        hasil = "satu";
+        Cetak("masuk kasus 1");
+    Kasus 2:
+        hasil = "dua";
+        Cetak("masuk kasus 2");
+        Cetak("masih di kasus 2");
+    Kasus 3:
+        hasil = "tiga";
+}
+Cetak("hasil:", hasil);
+
+Cetak("");
+Cetak("=== Pilih di dalam loop, dengan Berhenti ===");
+Var i = 0;
+Selama (i < 5) {
+    Pilih (i) {
+        Kasus 3:
+            Cetak("berhenti di i=3");
+            Berhenti;
+        Bawaan:
+            Cetak("i =", i);
+    }
+    i = i + 1;
+}
+
+Cetak("");
+Cetak("=== Bawaan di tengah (bukan di akhir) ===");
+Var y = 99;
+Pilih (y) {
+    Bawaan:
+        Cetak("masuk default");
+    Kasus 1:
+        Cetak("ini tidak boleh ikut dieksekusi");
+}

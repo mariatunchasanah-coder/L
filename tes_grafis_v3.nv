@@ -1,0 +1,55 @@
+Cetak("=== Tes upgrade grafis v26.6 ===");
+
+Var ok = GrafisBuka(400, 300, "Tes v26.6");
+Cetak("GrafisBuka: {ok}");
+
+Var frame = 0;
+Selama (GrafisJalan() Dan frame < 3) {
+    GrafisBersihkan(20, 24, 40);
+
+    // teks, berbagai skala, dan angka sebagai teks
+    GrafisTeks(10, 10, "Halo Dunia! bahasaku v26.6", 255, 255, 255, 1);
+    GrafisTeks(10, 24, "Skor: 1234", 255, 220, 0, 2);
+    GrafisTeks(10, 46, 98765, 0, 255, 200, 2);
+
+    // rata tengah memakai GrafisLebarTeks
+    Var judul = "JUDUL TENGAH";
+    Var lt = GrafisLebarTeks(judul, 3);
+    GrafisTeks((GrafisLebar() - lt) / 2, 70, judul, 255, 120, 120, 3);
+
+    // elips & kotak bulat, terisi dan outline
+    GrafisElips(70, 150, 50, 25, 0, 200, 255, Benar);
+    GrafisElips(70, 150, 60, 35, 255, 255, 255, Salah);
+    GrafisKotakBulat(150, 120, 90, 60, 15, 255, 140, 0, Benar);
+    GrafisKotakBulat(150, 120, 90, 60, 15, 255, 255, 255, Salah);
+
+    // garis tebal
+    GrafisGarisTebal(270, 120, 380, 180, 8, 120, 255, 120);
+    GrafisGarisTebal(270, 180, 380, 120, 3, 255, 120, 255);
+
+    // transparansi
+    GrafisKotak(30, 200, 100, 70, 255, 0, 0, Benar);
+    GrafisAlpha(110);
+    GrafisKotak(70, 220, 100, 70, 0, 120, 255, Benar);
+    GrafisLingkaran(230, 250, 40, 255, 255, 0, Benar);
+    GrafisAlpha(255);
+
+    // tombol baru ditekan, roda mouse, waktu
+    Jika (GrafisTombolTekan("SPASI")) { Cetak("spasi ditekan"); }
+    Var roda = GrafisMouseRoda();
+    Var t = GrafisWaktu();
+
+    // screenshot sebelum ditampilkan
+    Jika (frame == 1) {
+        Var s = GrafisSimpan("hasil_tes.bmp");
+        Cetak("GrafisSimpan: {s}");
+    }
+
+    GrafisJudul("Frame {frame}");
+    GrafisTampilkan();
+    GrafisTunda(10);
+    frame = frame + 1;
+}
+
+GrafisTutup();
+Cetak("=== Selesai tes v26.6 ===");

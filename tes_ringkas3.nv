@@ -1,0 +1,27 @@
+Cetak("=== 20 mesin FSM, TANPA Salin() manual (otomatis aman sekarang) ===");
+
+Objek FSM {
+    id
+    state
+    transisi
+    Metode Picu(ev) {
+        Jika (AdaKunci(Ini.transisi, ev)) { Ini.state = Ini.transisi[ev]; Kembali Benar; }
+        Kembali Salah;
+    }
+}
+
+Var pola = {jalan: "hijau"};
+Var daftarMesin = [];
+Var i = 0;
+Selama (i < 20) {
+    Tambah(daftarMesin, Buat(FSM, i, "merah", pola));
+    i = i + 1;
+}
+
+daftarMesin[0].Picu("jalan");
+daftarMesin[5].Picu("jalan");
+
+Cetak("Mesin 0:", daftarMesin[0].state, "(harap hijau)");
+Cetak("Mesin 5:", daftarMesin[5].state, "(harap hijau)");
+Cetak("Mesin 1:", daftarMesin[1].state, "(harap TETAP merah)");
+Cetak("Mesin 19:", daftarMesin[19].state, "(harap TETAP merah)");

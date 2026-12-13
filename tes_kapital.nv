@@ -1,0 +1,7 @@
+Cetak("=== Tes Kapital (title case) ===");
+Cetak(Kapital("budi santoso"));
+Cetak(Kapital("HALO DUNIA"));
+Cetak(Kapital("satu   dua"));
+Cetak(Kapital(""));
+Cetak(Kapital("x"));
+Cetak(Kapital("sudah Kapital Duluan"));

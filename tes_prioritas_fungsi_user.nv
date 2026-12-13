@@ -1,0 +1,3 @@
+Cetak("=== Fungsi user memiliki prioritas di atas builtin dengan nama sama ===");
+Fungsi Tambah(a, b) { Kembali a + b; }
+Cetak(Tambah(2, 3));

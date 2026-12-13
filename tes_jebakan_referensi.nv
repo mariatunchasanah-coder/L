@@ -1,0 +1,12 @@
+Cetak("=== Jebakan: tanpa Salin(), semua mesin berbagi kamus yang sama ===");
+Objek FSM {
+    id
+    transisi
+}
+Var pola = {jalan: "hijau"};
+Var m1 = Buat(FSM, 1, pola);
+Var m2 = Buat(FSM, 2, pola);
+
+m1.transisi["jalan"] = "DIUBAH_OLEH_M1";
+Cetak("m1.transisi:", m1.transisi);
+Cetak("m2.transisi:", m2.transisi);

@@ -1,0 +1,38 @@
+Cetak("=== Simulasi banyak mesin berjalan paralel (independen) ===");
+
+Objek Mesin {
+    id
+    state
+    riwayat
+
+    Metode Tick(input) {
+        Var lama = Ini.state;
+        Jika (Ini.state == "idle" Dan input == "mulai") {
+            Ini.state = "jalan";
+        } Lainnya Jika (Ini.state == "jalan" Dan input == "selesai") {
+            Ini.state = "idle";
+        }
+        Tambah(Ini.riwayat, lama + "->" + Ini.state);
+    }
+}
+
+Var mesinList = [];
+Var i = 0;
+Selama (i < 3) {
+    Var m = Buat(Mesin);
+    m.id = i;
+    m.state = "idle";
+    m.riwayat = [];
+    Tambah(mesinList, m);
+    i = i + 1;
+}
+
+/* Tiap mesin dapat urutan input beda -- cek apakah state-nya BENAR-BENAR independen */
+mesinList[0].Tick("mulai");
+mesinList[1].Tick("mulai");
+mesinList[1].Tick("selesai");
+mesinList[2].Tick("mulai");
+
+UntukSetiap (m Dalam mesinList) {
+    Cetak("Mesin", m.id, "state akhir:", m.state, "riwayat:", m.riwayat);
+}

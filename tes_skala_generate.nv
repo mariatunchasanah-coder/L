@@ -1,0 +1,35 @@
+Cetak("=== Generate 1000 mesin dengan state kompleks (array + kamus), ukur performa & memori ===");
+
+Objek MesinKompleks {
+    id
+    state
+    riwayat
+    konfig
+    Metode Tick() {
+        Tambah(Ini.riwayat, Ini.state);
+        Ini.state = Ini.state + 1;
+    }
+}
+
+Var konfigDefault = {batas: 100, mode: "aktif", tag: ["a","b","c"]};
+Var daftarMesin = [];
+Var i = 0;
+Selama (i < 1000) {
+    Tambah(daftarMesin, Buat(MesinKompleks, i, 0, [], konfigDefault));
+    i = i + 1;
+}
+
+Var tick = 0;
+Selama (tick < 50) {
+    UntukSetiap (m Dalam daftarMesin) {
+        m.Tick();
+    }
+    tick = tick + 1;
+}
+
+Cetak("Total mesin:", Panjang(daftarMesin));
+Cetak("Mesin 0 riwayat panjang:", Panjang(daftarMesin[0].riwayat));
+Cetak("Mesin 999 riwayat panjang:", Panjang(daftarMesin[999].riwayat));
+daftarMesin[0].konfig["mode"] = "nonaktif";
+Cetak("Mesin 0 mode:", daftarMesin[0].konfig["mode"]);
+Cetak("Mesin 1 mode (harap TETAP aktif):", daftarMesin[1].konfig["mode"]);

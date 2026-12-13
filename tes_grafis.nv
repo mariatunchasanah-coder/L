@@ -1,0 +1,31 @@
+Cetak("=== Tes modul grafis 2D ===");
+
+Var ok = GrafisBuka(400, 300, "Tes bahasaku");
+Cetak("GrafisBuka hasil: {ok}");
+
+Var frame = 0;
+Selama (GrafisJalan() Dan frame < 5) {
+    GrafisBersihkan(20, 20, 40);
+
+    GrafisKotak(50, 50, 100, 60, 255, 0, 0, Benar);
+    GrafisKotak(200, 50, 100, 60, 0, 255, 0, Salah);
+    GrafisLingkaran(100, 200, 40, 0, 150, 255, Benar);
+    GrafisLingkaran(250, 200, 40, 255, 255, 0, Salah);
+    GrafisGaris(0, 0, 400, 300, 255, 255, 255);
+    GrafisTitik(10, 10, 255, 0, 255);
+
+    Jika (GrafisTombolDitekan("KIRI")) {
+        Cetak("Tombol kiri ditekan");
+    }
+
+    Var mx = GrafisMouseX();
+    Var my = GrafisMouseY();
+
+    GrafisTampilkan();
+    GrafisTunda(16);
+    frame = frame + 1;
+}
+
+Cetak("Selesai {frame} frame, posisi mouse terakhir dibaca tanpa error.");
+GrafisTutup();
+Cetak("=== Selesai tes grafis ===");

@@ -1,0 +1,47 @@
+Cetak("=== Deteksi kondisi berhenti / siklus pada mesin ===");
+
+Objek MesinSiklus {
+    state
+    historyState
+
+    Metode Tick() {
+        Var lama = Ini.state;
+        Pilih (Ini.state) {
+            Kasus "a": Ini.state = "b";
+            Kasus "b": Ini.state = "c";
+            Kasus "c": Ini.state = "a";
+        }
+        Tambah(Ini.historyState, Ini.state);
+    }
+
+    Metode DeteksiSiklus() {
+        Var n = Panjang(Ini.historyState);
+        Jika (n < 2) { Kembali Salah; }
+        /* siklus terdeteksi kalau state sekarang sudah pernah muncul sebelumnya */
+        Var sekarang = Ini.historyState[n-1];
+        Var i = 0;
+        Selama (i < n - 1) {
+            Jika (Ini.historyState[i] == sekarang) {
+                Kembali Benar;
+            }
+            i = i + 1;
+        }
+        Kembali Salah;
+    }
+}
+
+Var m = Buat(MesinSiklus);
+m.state = "a";
+m.historyState = ["a"];
+
+Var langkah = 0;
+Var siklusKetemu = Salah;
+Selama (langkah < 20 Dan siklusKetemu == Salah) {
+    m.Tick();
+    siklusKetemu = m.DeteksiSiklus();
+    langkah = langkah + 1;
+}
+
+Cetak("Berhenti setelah", langkah, "langkah.");
+Cetak("Siklus terdeteksi:", siklusKetemu);
+Cetak("Riwayat state:", m.historyState);

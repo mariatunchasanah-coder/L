@@ -1,0 +1,62 @@
+Cetak("=== Tes v26.8 ===");
+BukaLayar(480, 360, "Tes v6");
+Var F = "/mnt/skills/examples/canvas-design/canvas-fonts/Lora-Regular.ttf";
+Var font = MuatFont(F);
+Cetak("font id={font}, lebar='Halo'={LebarTeksFont(font, 32, "Halo")}, tinggi={TinggiTeksFont(font, 32)}");
+Cetak("font gagal: {MuatFont("/tmp/nope.ttf")}");
+
+Var bintang = BuatBentuk(Bintang(5, 40, 16));
+Var segi6 = BuatBentuk(PoligonBeraturan(6, 30));
+Var hati = BuatBentuk(Kurva([[0,-10],[20,-30],[40,-10],[0,30],[-40,-10],[-20,-30]], 10, Benar));
+Cetak("bentuk: {bintang} {segi6} {hati}");
+
+Var hitung = 0;
+Var teksAksi = "belum";
+Fungsi Loncat() { hitung = hitung + 1; teksAksi = "loncat"; Cetak("AKSI: Loncat dipanggil, hitung={hitung}"); }
+Fungsi Salam(nama) { Cetak("AKSI: Salam {nama}"); }
+Fungsi Rilis() { Cetak("AKSI: spasi dilepas"); }
+Fungsi Klik() { Cetak("AKSI: klik mouse"); }
+Fungsi Simpan() { Cetak("AKSI: CTRL+S (tanpa ctrl -> seharusnya TIDAK muncul)"); }
+Fungsi Apapun(kode) { Cetak("AKSI: tombol apa saja, kode={kode}"); }
+
+Var i1 = IkatTombol("SPASI", Loncat);
+IkatTombol(["A", "B"], Salam, "TEKAN", "Budi");
+IkatTombol("SPASI", Rilis, "LEPAS");
+IkatMouse("KIRI", Klik);
+IkatTombol("CTRL+S", Simpan);
+Var iAny = IkatTombol("APA_SAJA", Apapun);
+Cetak("ikatan spasi={i1}, apa_saja={iAny}");
+
+Var melodi = BuatMelodi("C4:150 E4 G4 C5:400 R:100 C4+E4+G4:500", 60, "SEGITIGA");
+Cetak("melodi id={melodi}");
+SimpanSuara(melodi, "/tmp/melodi.wav");
+Var smp = [];
+Untuk (Var i = 0; i < 4410; i = i + 1) { Tambah(smp, 0.5 * Sinus(i * 0.1)); }
+Var sx = BuatSuara(smp);
+Cetak("suara dari script id={sx}");
+SimpanSuara(sx, "/tmp/skrip.wav");
+Cetak("Melodi langsung: {Melodi("A4:100 C#5:100")}");
+
+Var frame = 0;
+Selama (LayarJalan() Dan frame < 8) {
+    GradienV(0, 0, 480, 360, 20, 20, 50, 60, 40, 90);
+    GambarBentuk(bintang, 80, 80, 255, 220, 0, Benar, 1.5, frame * 10);
+    GambarBentuk(segi6, 200, 80, 0, 200, 255);
+    GambarBentuk(hati, 320, 80, 255, 60, 100, Benar, 1, 0);
+    GambarBentuk(bintang, 420, 80, 255, 255, 255, Salah, 1, 0);
+    Polilinear(Bezier(20, 200, 100, 120, 180, 280, 260, 200, 30), 0, 255, 120, Salah, 3);
+    Polilinear(TransformTitik([0,0, 30,0, 15,26], 300, 190, 2, 20), 255, 255, 255, Benar);
+    Poligon(TransformTitik(PoligonBeraturan(3, 20), 400, 220, 1, 0), 255, 120, 0);
+    TeksFont(font, 36, 20, 270, "Halo Dunia! Ünï", 255, 255, 255);
+    TeksFont(font, 20, 20, 320, "Aksi: {teksAksi} x{hitung}\nBaris kedua", 180, 255, 180);
+    Teks(300, 340, "bitmap", 255, 255, 255, 1);
+    Jika (frame == 7) { SimpanLayar("/tmp/v6.bmp"); }
+    Tampil();
+    Jeda(16);
+    frame = frame + 1;
+}
+LepasIkat(i1);
+LepasIkat();
+BuangFont(font);
+BuangBentuk(bintang);
+Cetak("selesai");
